@@ -1,12 +1,14 @@
 import importlib
 import sys
 import warnings
+import os
 
 import reapy
 import reapy.config
 from reapy import errors
 from . import client, web_interface
 
+os.environ["no_proxy"] = "localhost"
 
 CLIENT = None
 CLIENTS = {None: None}

@@ -119,7 +119,7 @@ def add_reascript(resource_path, script_path):
     if not os.path.exists(ini_file):
         pathlib.Path(ini_file).touch()
     # Check if ReaScript already exists
-    with open(ini_file) as f:
+    with open(ini_file, encoding='utf8') as f:
         lines = re.findall("^SCR 4 0 .*", f.read(), re.MULTILINE)
     for line in lines:
         if line.split(" ")[-1] == script_path:
@@ -128,7 +128,7 @@ def add_reascript(resource_path, script_path):
     code = get_new_reascript_code(ini_file)
     script_name = os.path.basename(script_path)
     new_line = 'SCR 4 0 {} "Custom: {}" {}'
-    with open(ini_file, "a") as f:
+    with open(ini_file, "a", encoding='utf8') as f:
         f.write(new_line.format(code, script_name, script_path))
     return '"_{}"'.format(code)
 
@@ -364,7 +364,7 @@ def get_new_reascript_code(ini_file):
     def get_random_code():
         chars = string.ascii_letters + string.digits
         return "".join(random.choice(chars) for _ in range(40))
-    with open(ini_file) as f:
+    with open(ini_file, encoding='utf8') as f:
         content = f.read()
     code = get_random_code()
     while code in content:
